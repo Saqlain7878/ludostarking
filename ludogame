@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz Game</title>
+  <style>
+    body { font-family: Arial; background:#f2f2f2; text-align:center; padding:40px;}
+    .box { background:#fff; padding:20px; width:320px; margin:auto; border-radius:10px;}
+    button { width:100%; padding:10px; margin:5px;}
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Quiz Game</h2>
+  <p id="q"></p>
+  <div id="options"></div>
+  <p>Score: <span id="score">0</span></p>
+  <p>Coins: <span id="coins">5</span></p>
+</div>
+
+<script>
+let questions = [
+  {q:"5 + 3 = ?", a:["6","8","9"], c:1},
+  {q:"10 - 4 = ?", a:["5","6","7"], c:1},
+  {q:"4 × 2 = ?", a:["6","8","10"], c:1}
+];
+
+let index = 0;
+let score = 0;
+let coins = 5;
+
+function load(){
+  if(coins <= 0){
+    alert("No coins left! Watch ad to get 3 coins.");
+    coins += 3; // simulate rewarded ad
+  }
+  document.getElementById("coins").innerText = coins;
+  document.getElementById("q").innerText = questions[index].q;
+  let opts = "";
+  questions[index].a.forEach((opt,i)=>{
+    opts += `<button onclick="check(${i})">${opt}</button>`;
+  });
+  document.getElementById("options").innerHTML = opts;
+}
+
+function check(i){
+  if(i === questions[index].c){
+    score += 10;
+    alert("Correct 👍");
+  } else {
+    alert("Wrong ❌");
+  }
+  coins--; // cost to play
+  index++;
+  if(index < questions.length){
+    load();
+  } else {
+    document.querySelector(".box").innerHTML =
+      `<h2>Game Over</h2><p>Score: ${score}</p><p>Coins left: ${coins}</p>`;
+  }
+  document.getElementById("score").innerText = score;
+  document.getElementById("coins").innerText = coins;
+}
+
+load();
+</script>
+
+</body>
+</html>
